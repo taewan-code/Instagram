@@ -31,4 +31,4 @@
 - **2026-11-29:** PC 다운로드 폴더에 있던 작업 파일을 옮겼어요. 아는 척 원본 사진은 `aneun/guinness·hans·pixar·robot/source/`에 있어요. zip은 풀어서 넣었어요. 오늘맘 6화 애니메이션 클립은 `oneulmom/06-bedtime-dad/reel/clips/`에 있어요.
 
 - **2026-11-26:** 이미 게시된 아는 척 편의 맨 위 중복 폴더 8개(`dunning-kruger`, `emu-war`, `franklin`, `hans`, `robot`, `seneca`, `teaspoon`, `tmi-cleopatra`)를 지웠어요. 같은 파일이 `aneun/` 안에 그대로 있어요.
-- **남은 맨 위 폴더 4개**(`pixar`, `vaccine`, `zebra`, `tomato-pills`)는 11/27~11/30 예약 게시가 이 주소를 쓰고 있어서, 예약 게시가 모두 끝난 **12/1에 지워요.** 그때까지는 같은 파일이 두 곳에 있어요.
+- **2026-12-01:** 남은 맨 위 폴더 4개(`pixar`, `vaccine`, `zebra`, `tomato-pills`)도 예약 게시가 모두 끝나서 지웠어요. 아는 척 파일은 이제 전부 `aneun/` 안에만 있어요.
