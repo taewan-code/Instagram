@@ -38,10 +38,10 @@ export const Hook: React.FC<{ ep: Episode }> = ({ ep }) => {
       <AbsoluteFill style={{ background: `rgba(190,15,25,${flash})` }} />
       <AbsoluteFill style={{ alignItems: "center" }}>
         <Emoji e={h.emoji} size={150} style={{ position: "absolute", top: 190, scale: p1 }} />
-        <div style={{ position: "absolute", top: 380, width: "100%", textAlign: "center", fontFamily: SERIF, fontWeight: 900, fontSize: 104, color: "#fff", scale: p1, textShadow: outline(7) }}>
+        <div style={{ position: "absolute", top: 380, width: "100%", textAlign: "center", fontFamily: SERIF, fontWeight: 900, fontSize: Math.min(104, Math.floor(1000 / h.line1.length)), color: "#fff", scale: p1, textShadow: outline(7) }}>
           {h.line1}
         </div>
-        <div style={{ position: "absolute", top: 520, width: "100%", textAlign: "center", fontFamily: SERIF, fontWeight: 900, fontSize: 92, color: YEL, scale: p2, textShadow: outline(7) }}>
+        <div style={{ position: "absolute", top: 520, width: "100%", textAlign: "center", fontFamily: SERIF, fontWeight: 900, fontSize: Math.min(92, Math.floor(1000 / h.line2.length)), color: YEL, scale: p2, textShadow: outline(7) }}>
           {h.line2}
         </div>
         <div

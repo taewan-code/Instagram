@@ -38,10 +38,10 @@ export const Hook: React.FC<{ ep: Episode }> = ({ ep }) => {
       <AbsoluteFill style={{ background: `rgba(190,15,25,${flash})` }} />
       <AbsoluteFill style={{ alignItems: "center" }}>
         <Emoji e={h.emoji} size={150} style={{ position: "absolute", top: 190, scale: p1 }} />
-        <div style={{ position: "absolute", top: 380, width: "100%", textAlign: "center", fontFamily: SERIF, fontWeight: 900, fontSize: 104, color: "#fff", scale: p1, textShadow: outline(7) }}>
+        <div style={{ position: "absolute", top: 380, width: "100%", textAlign: "center", fontFamily: SERIF, fontWeight: 900, fontSize: Math.min(104, Math.floor(1000 / h.line1.length)), color: "#fff", scale: p1, textShadow: outline(7) }}>
           {h.line1}
         </div>
-        <div style={{ position: "absolute", top: 520, width: "100%", textAlign: "center", fontFamily: SERIF, fontWeight: 900, fontSize: 92, color: YEL, scale: p2, textShadow: outline(7) }}>
+        <div style={{ position: "absolute", top: 520, width: "100%", textAlign: "center", fontFamily: SERIF, fontWeight: 900, fontSize: Math.min(92, Math.floor(1000 / h.line2.length)), color: YEL, scale: p2, textShadow: outline(7) }}>
           {h.line2}
         </div>
         <div
@@ -152,10 +152,16 @@ const QCard: React.FC<{ q: Quote; color: string; at: number; idx: number }> = ({
       }}
     >
       <div style={{ display: "inline-block", background: color, color: "#fff", fontFamily: FONT, fontWeight: 900, fontSize: 30, padding: "6px 18px", borderRadius: 24 }}>{q.who}</div>
-      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: Math.min(56, Math.floor(820 / Math.max(q.a.length, q.b.length))), color: INK, marginTop: 10, lineHeight: 1.22, whiteSpace: "nowrap" }}>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: Math.min(56, Math.floor(820 / Math.max(q.a.length, q.b.length, q.c?.length ?? 0))), color: INK, marginTop: 10, lineHeight: 1.22, whiteSpace: "nowrap" }}>
         {q.a}
         <br />
         {q.b}
+        {q.c ? (
+          <>
+            <br />
+            {q.c}
+          </>
+        ) : null}
       </div>
     </div>
   );
@@ -170,16 +176,15 @@ export const Side: React.FC<{ ep: Episode; left: boolean }> = ({ ep, left }) => 
   return (
     <Base bg={left ? "#0E1A33" : "#2E0D10"}>
       <AbsoluteFill style={{ translate: `${interpolate(k, [0, 1], [left ? -1100 : 1100, 0])}px 0px` }}>
-        <div style={{ position: "absolute", top: 170, left: 40, right: 40, bottom: 700, background: color, borderRadius: 46 }} />
-        <div style={{ position: "absolute", top: 205, width: "100%", textAlign: "center", fontFamily: SERIF, fontWeight: 900, fontSize: 86, color: "#fff" }}>{s.title}</div>
-        <div style={{ position: "absolute", top: 320, width: "100%", textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 38, color: "#fff", opacity: 0.92 }}>{s.sub}</div>
-        <div style={{ position: "absolute", top: 400, left: 80, right: 80, display: "flex", flexDirection: "column", gap: 30 }}>
-          {s.quotes.map((q, i) => (
-            <QCard key={i} q={q} color={color} at={6 + i * 3} idx={i} />
-          ))}
-        </div>
-        <div style={{ position: "absolute", top: 1158, width: "100%", textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 30, color: "#fff", opacity: 0.85 }}>
-          따옴표 안은 실제 발언
+        <div style={{ position: "absolute", top: 170, left: 40, right: 40, background: color, borderRadius: 46, padding: "30px 40px 34px", display: "flex", flexDirection: "column", alignItems: "stretch", gap: 0 }}>
+          <div style={{ textAlign: "center", fontFamily: SERIF, fontWeight: 900, fontSize: 86, color: "#fff", lineHeight: 1.2 }}>{s.title}</div>
+          <div style={{ textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 38, color: "#fff", opacity: 0.92, marginTop: 6, marginBottom: 30 }}>{s.sub}</div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
+            {s.quotes.map((q, i) => (
+              <QCard key={i} q={q} color={color} at={6 + i * 3} idx={i} />
+            ))}
+          </div>
+          <div style={{ textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 30, color: "#fff", opacity: 0.85, marginTop: 26 }}>따옴표 안은 실제 발언</div>
         </div>
       </AbsoluteFill>
       <div style={{ position: "absolute", top: 1290, [left ? "left" : "right"]: 90 } as React.CSSProperties}>
