@@ -1,7 +1,9 @@
 export type Quote = { who: string; a: string; b: string; c?: string };
 export type Fact = { emoji: string; small: string; big: string; color?: string };
 
+export type Cast = { name: string; role: string; side: "blue" | "red" };
 export type Episode = {
+  cast?: Cast[];
   label: string;
   asof: string;
   handle: string;
@@ -25,6 +27,7 @@ export type Episode = {
 };
 
 export const ep19: Episode = {
+  cast: [{ name: "이재명", role: "대통령", side: "blue" }, { name: "이기인", role: "개혁신당 비상대책위원장 · 단식 중", side: "red" }],
   label: "좌우통역 #19",
   asof: "2026.12.04 기준",
   handle: "@leftright.translator · 이기인 vs 이 대통령",
@@ -32,14 +35,14 @@ export const ep19: Episode = {
   photoCredit: "사진: 국회의사당 · frakorea · CC BY 2.0",
   hook: {
     emoji: "🍚",
-    line1: "단식 나흘째 악수하며",
+    line1: "이기인, 단식 중 대통령에게",
     line2: "“탄핵 반대해 주십시오”",
     stamp: "“이런 데서 그런 얘기 하는 거 아니야”",
-    sub: "12/3 국민주권의 날 기념식 · 개혁신당 전언",
+    sub: "↑ 이재명 대통령의 답 · 개혁신당 전언 · 12/3",
     qBlue: "예의 없다?",
     qRed: "간절한 호소?",
   },
-  factsTitle: "무슨 일이었냐면",
+  factsTitle: "12/3 국민주권의 날 기념식에서 생긴 일",
   facts: [
     { emoji: "🍚", small: "개혁신당 이기인 비대위원장", big: "조희대 탄핵 반대 단식 · 오늘 5일째" },
     { emoji: "🤝", small: "12/3 기념식에서 대통령과 악수하며", big: "“대법원장 탄핵에 반대해 주십시오”", color: "#FFD23F" },
@@ -76,6 +79,7 @@ export const ep19: Episode = {
 };
 
 export const ep09: Episode = {
+  cast: [{ name: "이임성", role: "조작기소 특별검사 (민주당 추천)", side: "blue" }, { name: "강백신", role: "대장동 수사 검사 · 특검 수사 대상", side: "red" }],
   label: "좌우통역 #9",
   asof: "2026.12.04 기준",
   handle: "@leftright.translator · 조작기소 특검",
@@ -83,14 +87,14 @@ export const ep09: Episode = {
   photoCredit: "사진: 서초동 대법원 · Seoul Institute · CC BY 4.0",
   hook: {
     emoji: "🔍",
-    line1: "조작기소 특검 출범",
+    line1: "대통령 사건도 다시 보는 특검",
     line2: "309명·200일·12개 사건",
     stamp: "“합법을 가장한 국가폭력”",
-    sub: "수사 대상 강백신 검사 · 12/3",
+    sub: "↑ 수사 대상 강백신 검사 · 12/3",
     qBlue: "진상규명?",
     qRed: "셀프 특검?",
   },
-  factsTitle: "지금 어디까지 왔냐면",
+  factsTitle: "윤석열 정부 검찰 ‘조작 수사’ 의혹 특검",
   facts: [
     { emoji: "🧑‍⚖️", small: "11/30 대통령이 민주당 추천 인사 임명", big: "이임성 특검 · 최장 200일" },
     { emoji: "🗂️", small: "수사 대상 12개 사건 중", big: "6개가 이 대통령 관련 사건", color: "#FFD23F" },
@@ -127,6 +131,7 @@ export const ep09: Episode = {
 };
 
 export const ep14: Episode = {
+  cast: [{ name: "진성준", role: "민주당 · 국회 국방위원장 (법안 발의)", side: "blue" }, { name: "임종득", role: "국민의힘 · 국방위 간사", side: "red" }],
   label: "좌우통역 #14",
   asof: "2026.12.04 기준",
   handle: "@leftright.translator · 육·해·공사 통합",
@@ -137,11 +142,11 @@ export const ep14: Episode = {
     line1: "육사·해사·공사가 하나로?",
     line2: "2029년 ‘국군사관학교’",
     stamp: "‘졸속통합 결사반대’",
-    sub: "국민의힘 국방위원·총동창회 회견 · 11/16",
+    sub: "↑ 국민의힘 국방위원·총동창회 회견 · 11/16",
     qBlue: "미래 합동군?",
     qRed: "졸속 통합?",
   },
-  factsTitle: "무엇이 바뀌냐면",
+  factsTitle: "국군사관학교 설치법, 무엇이 바뀌나",
   facts: [
     { emoji: "📜", small: "11/20 진성준 국방위원장 법안 발의", big: "2028년 시행 · 2029학년 첫 입학" },
     { emoji: "🏫", small: "대전 자운대에 통합 본교", big: "1·4학년 함께, 2·3학년 군별", color: "#FFD23F" },
@@ -174,5 +179,137 @@ export const ep14: Episode = {
     pr: "80년 전통?",
     foot: "제정법이라 국회 공청회부터",
   },
+  cta: "친구는 파랑? 빨강? 보내서 물어봐",
+};
+
+export const ep20: Episode = {
+  cast: [{ name: "김건희", role: "윤석열 전 대통령 부인 · 합계 징역 9년", side: "red" }, { name: "윤석열", role: "전 대통령 · 수감 중", side: "red" }],
+  label: "좌우통역 #20",
+  asof: "2026.12.04 기준",
+  handle: "@leftright.translator · 김건희 9년 · 옥중 기도문",
+  photo: "supreme_court.jpg",
+  photoCredit: "사진: 서초동 대법원 · Seoul Institute · CC BY 4.0",
+  hook: {
+    emoji: "⚖️",
+    line1: "김건희 합계 징역 9년 확정",
+    line2: "같은 날 윤석열 부부 옥중 기도문",
+    stamp: "“주님을 대적하는 이론과 세력들”",
+    sub: "↑ 윤석열 옥중 기도문 · 12/3",
+    qBlue: "반성 없다?",
+    qRed: "억울하다?",
+  },
+  factsTitle: "대법원, 김건희 ‘매관매직’ 상고 기각",
+  facts: [
+    { emoji: "🏛️", small: "12/3 대법원, '매관매직' 상고 기각", big: "징역 5년 확정" },
+    { emoji: "➕", small: "앞서 확정된 징역 4년 (도이치·통일교)", big: "합치면 징역 9년", color: "#FFD23F" },
+    { emoji: "💎", small: "목걸이·디올백·이우환 그림은 유죄", big: "명품 시계·세한도 일부는 무죄", color: "#F06E73" },
+    { emoji: "📜", small: "같은 날 부부 옥중 기도문", big: "기도문에 계엄 언급은 없어" },
+  ],
+  left: {
+    title: "진보 쪽은",
+    sub: "반성은커녕 국민 우롱",
+    quotes: [
+      { who: "민주당 논평 · 12/3", a: "“반성과 사죄는커녕", b: "끝까지 국민을 우롱하고 있다”" },
+      { who: "민주당 논평 · 12/3", a: "“돈을 받고 공직을 팔아먹어도", b: "죄가 없다고 우기는 것,", c: "그것이 내란 세력의 본심”" },
+      { who: "진보당 노정현 수석대변인 · 12/3", a: "“헌정질서와 공적 시스템을", b: "뿌리째 뒤흔든 중대 범죄에 대한", c: "응당한 결론”" },
+    ],
+  },
+  right: {
+    title: "윤석열·김건희 측은",
+    sub: "사죄는 하지만, 매관매직은 아니다",
+    quotes: [
+      { who: "김건희 측 변호인단 · 12/3", a: "“선물을 거절하지 못한 점, 부적절한", b: "처신으로 국민에게 심려를 끼친 부분은", c: "진심으로 사죄드린다”" },
+      { who: "채명성 변호사 · 12/3", a: "“김건희 여사께서 공직을 팔거나", b: "청탁을 거래한 일은 결코 없었습니다”" },
+      { who: "윤석열 옥중 기도문 · 12/3", a: "“주님을 대적하는 이론과 세력들을", b: "주님의 공의로 다스려 주시옵소서”" },
+    ],
+  },
+  clash: { title: "징역 9년, 어떻게 봐?", l: "국정농단", r: "억울함", pl: "반성 없다?", pr: "매관매직 아냐?", foot: "통일교·관저 특혜 재판은 계속" },
+  cta: "친구는 파랑? 빨강? 보내서 물어봐",
+};
+
+export const ep21: Episode = {
+  cast: [{ name: "장동혁", role: "국민의힘 대표", side: "red" }, { name: "한동훈", role: "계엄 당시 국민의힘 대표 · 지금 무소속", side: "red" }],
+  label: "좌우통역 #21",
+  asof: "2026.12.04 기준",
+  handle: "@leftright.translator · 계엄 2년, 사과 vs 진짜 내란",
+  photo: "assembly.jpg",
+  photoCredit: "사진: 국회의사당 · frakorea · CC BY 2.0",
+  hook: {
+    emoji: "⏳",
+    line1: "계엄 2년, 장동혁 vs 한동훈",
+    line2: "국민의힘은 사과했나?",
+    stamp: "“진짜 내란을 벌이고 있는 자는 누구인가”",
+    sub: "↑ 장동혁 국민의힘 대표 · 12/3",
+    qBlue: "사과부터?",
+    qRed: "진짜 내란?",
+  },
+  factsTitle: "12월 3일, 국민의힘 안에서 갈린 하루",
+  facts: [
+    { emoji: "🏛️", small: "첫 '국민주권의 날' 국회 기념식", big: "국민의힘 지도부 불참" },
+    { emoji: "🚫", small: "장동혁 대표 (충남 천안 현장 최고위)", big: "별도 계엄 사과 없음", color: "#F06E73" },
+    { emoji: "🙇", small: "한동훈 무소속 의원 (국민의힘에서 제명)", big: "“계엄은 큰 잘못이었다”", color: "#FFD23F" },
+    { emoji: "⚖️", small: "한동훈, 제명 무효 소송 냄", big: "국민의힘 집안싸움 법정으로" },
+  ],
+  left: {
+    title: "민주당 쪽은",
+    sub: "사과 거부는 ‘내란 정당’ 본색",
+    quotes: [
+      { who: "민주당 이용우 대변인 · 11/8", a: "“불법 비상계엄 사과도 정쟁으로", b: "몰고 가는 국민의힘,", c: "‘내란 정당’의 본색 그대로”" },
+      { who: "민주당 논평 · 12/3", a: "“지금도 윤석열과 김건희를 감싸는", b: "국민의힘은 정녕 공당이 맞는가”" },
+    ],
+  },
+  right: {
+    title: "보수 안에서도",
+    sub: "장동혁 ‘진짜 내란’ vs 한동훈 ‘사과’",
+    quotes: [
+      { who: "국민의힘 장동혁 대표 · 12/3", a: "“이 대통령과 민주당의 시곗바늘은 아직도", b: "2024년 12월 3일에 머물러 있다”" },
+      { who: "무소속 한동훈 의원 · 12/3", a: "“국민이 ‘이제 그만 됐다’고 할 때까지", b: "잘못을 인정하고, 사과드려야 한다”" },
+      { who: "무소속 한동훈 의원 · 12/3 (같은 날)", a: "“민주당이 벌이고 있는 이런 짓이야말로", b: "내란이고 친위 쿠데타”" },
+    ],
+  },
+  clash: { title: "계엄 사과, 아직 필요해?", l: "사과", r: "역공", pl: "끝까지 사과?", pr: "진짜 내란은 저쪽?", foot: "한동훈 제명 무효 소송 진행 중" },
+  cta: "친구는 파랑? 빨강? 보내서 물어봐",
+};
+
+export const ep22: Episode = {
+  cast: [{ name: "김민석", role: "더불어민주당 대표", side: "blue" }, { name: "장동혁", role: "국민의힘 대표", side: "red" }],
+  label: "좌우통역 #22",
+  asof: "2026.12.04 기준",
+  handle: "@leftright.translator · 초과세수 K-보너스",
+  photo: "assembly.jpg",
+  photoCredit: "사진: 국회의사당 · frakorea · CC BY 2.0",
+  hook: {
+    emoji: "💸",
+    line1: "김민석 민주당 대표 ‘K-보너스’",
+    line2: "반도체 초과세수 나눠 준다?",
+    stamp: "“돈이라도 뿌리고 싶은 모양”",
+    sub: "↑ 장동혁 국민의힘 대표 · 페이스북",
+    qBlue: "국민배당?",
+    qRed: "현금 살포?",
+  },
+  factsTitle: "💰 김민석의 ‘국민배당’ 제안, 얼마?",
+  facts: [
+    { emoji: "🏭", small: "한은 추산 반도체 초과 부가가치 576조 중", big: "정부 몫 177조 · 가계 41조" },
+    { emoji: "🧾", small: "1인당 얼마? 누구에게?", big: "아직 정해진 것 없음 (‘아이디어 차원’)", color: "#FFD23F" },
+    { emoji: "📉", small: "제안한 날 나온 리얼미터 조사", big: "민주당 31.8% · 국민의힘 42.6%", color: "#F06E73" },
+    { emoji: "🏦", small: "한국은행 11/26", big: "기준금리 연 3.25%로 인상" },
+  ],
+  left: {
+    title: "진보 쪽은",
+    sub: "성장의 열매, 국민과 나누자",
+    quotes: [
+      { who: "민주당 김민석 대표 · 11/30 X", a: "“초과 세수를 국민 배당이나", b: "K-보너스 같은 형식으로 활용하는", c: "방식 등도 검토해볼 때가 됐다”" },
+      { who: "민주당 김민석 대표 · 12/1 민주당TV", a: "“초과세수에는 국가의 역할과", b: "국민적 기여가 존재한다”" },
+    ],
+  },
+  right: {
+    title: "보수 쪽은",
+    sub: "지지율 떨어지니 돈 뿌리기",
+    quotes: [
+      { who: "국민의힘 장동혁 대표 · 페이스북", a: "“지지율 꼬라박으니", b: "돈이라도 뿌리고 싶은 모양이다”" },
+      { who: "국민의힘 논평 · 11/30", a: "“돈 뿌리기로 본인의", b: "정치적 야욕을 채우는 것”" },
+    ],
+  },
+  clash: { title: "초과세수, 어떻게 써?", l: "나눠 주자", r: "빚 갚자", pl: "국민적 기여?", pr: "미래세대 청구서?", foot: "지급 여부·금액 아직 미정" },
   cta: "친구는 파랑? 빨강? 보내서 물어봐",
 };

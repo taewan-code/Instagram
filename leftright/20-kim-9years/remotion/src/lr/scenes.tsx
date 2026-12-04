@@ -12,6 +12,27 @@ const Base: React.FC<{ children: React.ReactNode; bg?: string }> = ({ children, 
   </AbsoluteFill>
 );
 
+
+/* 인물 소개 (이름 · 직함) */
+export const CastRow: React.FC<{ ep: Episode; at: number; top: number }> = ({ ep, at, top }) => {
+  const frame = useCurrentFrame();
+  if (!ep.cast || ep.cast.length === 0) return null;
+  return (
+    <div style={{ position: "absolute", top, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
+      {ep.cast.map((c, i) => {
+        const k = interpolate(frame, [at + i * 4, at + i * 4 + 8], [0, 1], clamp);
+        const txt = c.name.length + c.role.length;
+        return (
+          <div key={i} style={{ opacity: k, translate: `0px ${(1 - k) * 24}px`, display: "flex", alignItems: "center", gap: 14, background: c.side === "blue" ? BLUE : RED, borderRadius: 40, padding: "8px 26px", boxShadow: "0 6px 0 rgba(0,0,0,0.35)" }}>
+            <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 44, color: "#fff" }}>{c.name}</span>
+            <span style={{ fontFamily: FONT, fontWeight: 700, fontSize: Math.min(34, Math.floor(820 / Math.max(txt, 1))), color: "#fff", opacity: 0.92 }}>{c.role}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 /* ---------------- HOOK ---------------- */
 export const Hook: React.FC<{ ep: Episode }> = ({ ep }) => {
   const frame = useCurrentFrame();
@@ -75,13 +96,14 @@ export const Hook: React.FC<{ ep: Episode }> = ({ ep }) => {
         </div>
       </AbsoluteFill>
       {/* signature icon → splits into buddies */}
-      <div style={{ position: "absolute", top: 1240, left: "50%", translate: "-50% 0", opacity: 1 - buddyIn }}>
+      <CastRow ep={ep} at={30} top={1088} />
+      <div style={{ position: "absolute", top: 1300, left: "50%", translate: "-50% 0", opacity: 1 - buddyIn }}>
         <Icon size={220} tilt={10 * Math.sin(frame * 0.2)} split={split} />
       </div>
-      <div style={{ position: "absolute", top: 1230, left: 120, opacity: buddyIn, scale: buddyIn }}>
+      <div style={{ position: "absolute", top: 1300, left: 120, opacity: buddyIn, scale: buddyIn }}>
         <Buddy color={BLUE} size={250} mood="angry" facing={1} />
       </div>
-      <div style={{ position: "absolute", top: 1230, right: 120, opacity: buddyIn, scale: buddyIn }}>
+      <div style={{ position: "absolute", top: 1300, right: 120, opacity: buddyIn, scale: buddyIn }}>
         <Buddy color={RED} size={250} mood="angry" facing={-1} seed={3} />
       </div>
     </Base>
@@ -94,7 +116,7 @@ export const Facts: React.FC<{ ep: Episode }> = ({ ep }) => {
   const { fps } = useVideoConfig();
   return (
     <Base>
-      <div style={{ position: "absolute", top: 190, width: "100%", textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 64, color: YEL, scale: usePop(0, 10) }}>
+      <div style={{ position: "absolute", top: 190, width: "100%", textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: Math.min(64, Math.floor(980 / ep.factsTitle.length)), color: YEL, scale: usePop(0, 10) }}>
         {ep.factsTitle}
       </div>
       {ep.facts.map((f, i) => {
