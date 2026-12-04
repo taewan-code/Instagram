@@ -146,7 +146,7 @@ const QCard: React.FC<{ q: Quote; color: string; at: number; idx: number }> = ({
       style={{
         background: "#fff",
         borderRadius: 30,
-        padding: "22px 30px 26px",
+        padding: "18px 30px 20px",
         boxShadow: "0 10px 0 rgba(0,0,0,0.3)",
         scale: k,
         rotate: `${idx % 2 ? 1.5 : -1.5}deg`,
@@ -154,7 +154,7 @@ const QCard: React.FC<{ q: Quote; color: string; at: number; idx: number }> = ({
       }}
     >
       <div style={{ display: "inline-block", background: color, color: "#fff", fontFamily: FONT, fontWeight: 900, fontSize: 30, padding: "6px 18px", borderRadius: 24 }}>{q.who}</div>
-      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: Math.min(56, Math.floor(820 / Math.max(q.a.length, q.b.length))), color: INK, marginTop: 14, lineHeight: 1.25, whiteSpace: "nowrap" }}>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: Math.min(56, Math.floor(820 / Math.max(q.a.length, q.b.length))), color: INK, marginTop: 10, lineHeight: 1.22, whiteSpace: "nowrap" }}>
         {q.a}
         <br />
         {q.b}
@@ -172,16 +172,19 @@ export const Side: React.FC<{ ep: Episode; left: boolean }> = ({ ep, left }) => 
   return (
     <Base bg={left ? "#0E1A33" : "#2E0D10"}>
       <AbsoluteFill style={{ translate: `${interpolate(k, [0, 1], [left ? -1100 : 1100, 0])}px 0px` }}>
-        <div style={{ position: "absolute", top: 170, left: 40, right: 40, bottom: 470, background: color, borderRadius: 46 }} />
+        <div style={{ position: "absolute", top: 170, left: 40, right: 40, bottom: 700, background: color, borderRadius: 46 }} />
         <div style={{ position: "absolute", top: 205, width: "100%", textAlign: "center", fontFamily: SERIF, fontWeight: 900, fontSize: 86, color: "#fff" }}>{s.title}</div>
         <div style={{ position: "absolute", top: 320, width: "100%", textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 38, color: "#fff", opacity: 0.92 }}>{s.sub}</div>
-        <div style={{ position: "absolute", top: 410, left: 80, right: 80, display: "flex", flexDirection: "column", gap: 34 }}>
+        <div style={{ position: "absolute", top: 400, left: 80, right: 80, display: "flex", flexDirection: "column", gap: 30 }}>
           {s.quotes.map((q, i) => (
             <QCard key={i} q={q} color={color} at={6 + i * 3} idx={i} />
           ))}
         </div>
+        <div style={{ position: "absolute", top: 1158, width: "100%", textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 30, color: "#fff", opacity: 0.85 }}>
+          따옴표 안은 실제 발언
+        </div>
       </AbsoluteFill>
-      <div style={{ position: "absolute", top: 1330, [left ? "left" : "right"]: 90, rotate: `${Math.sin(frame * 0.3) * 4}deg` } as React.CSSProperties}>
+      <div style={{ position: "absolute", top: 1290, [left ? "left" : "right"]: 90, rotate: `${Math.sin(frame * 0.3) * 4}deg` } as React.CSSProperties}>
         <Buddy color={color} size={240} mood="angry" talking={talking} facing={left ? 1 : -1} seed={left ? 1 : 4} />
       </div>
       {/* shout lines */}
@@ -191,7 +194,7 @@ export const Side: React.FC<{ ep: Episode; left: boolean }> = ({ ep, left }) => 
               key={i}
               style={{
                 position: "absolute",
-                top: 1380 + i * 50,
+                top: 1340 + i * 50,
                 [left ? "left" : "right"]: 400 + ((frame * 6 + i * 40) % 90),
                 width: 70,
                 height: 10,
@@ -203,9 +206,6 @@ export const Side: React.FC<{ ep: Episode; left: boolean }> = ({ ep, left }) => 
             />
           ))
         : null}
-      <div style={{ position: "absolute", top: 1420, [left ? "right" : "left"]: 80, fontFamily: FONT, fontWeight: 700, fontSize: 28, color: LIGHT, opacity: 0.8 } as React.CSSProperties}>
-        따옴표 안은 실제 발언
-      </div>
     </Base>
   );
 };
