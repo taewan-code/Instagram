@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig, spring } from "remotion";
 import {
-  BLUE, RED, BLUE_T, RED_T, YEL, INK, LIGHT, FONT, SERIF, clamp, usePop, shake, Icon, Buddy, Emoji, outline, ease, interpolate,
+  BLUE, RED, BLUE_T, RED_T, YEL, INK, LIGHT, FONT, SERIF, clamp, usePop, Icon, Buddy, Emoji, outline, ease, interpolate,
 } from "./parts";
 import type { Episode, Quote } from "./data";
 
@@ -36,7 +36,7 @@ export const Hook: React.FC<{ ep: Episode }> = ({ ep }) => {
         </AbsoluteFill>
       ) : null}
       <AbsoluteFill style={{ background: `rgba(190,15,25,${flash})` }} />
-      <AbsoluteFill style={{ translate: shake(frame, 16, 12, 26), alignItems: "center" }}>
+      <AbsoluteFill style={{ alignItems: "center" }}>
         <Emoji e={h.emoji} size={150} style={{ position: "absolute", top: 190, scale: p1, rotate: `${Math.sin(frame * 0.25) * 8}deg` }} />
         <div style={{ position: "absolute", top: 380, width: "100%", textAlign: "center", fontFamily: SERIF, fontWeight: 900, fontSize: 104, color: "#fff", scale: p1, textShadow: outline(7) }}>
           {h.line1}
@@ -59,7 +59,6 @@ export const Hook: React.FC<{ ep: Episode }> = ({ ep }) => {
             fontSize: 56,
             padding: "10px 26px",
             borderRadius: 14,
-            rotate: "-5deg",
             scale: interpolate(ps, [0, 1], [2.6, 1]),
             opacity: ps,
           }}
@@ -116,7 +115,6 @@ export const Facts: React.FC<{ ep: Episode }> = ({ ep }) => {
               gap: 26,
               padding: "0 30px",
               translate: `${interpolate(k, [0, 1], [i % 2 ? 1100 : -1100, 0])}px 0px`,
-              rotate: `${interpolate(k, [0, 1], [i % 2 ? 6 : -6, 0])}deg`,
               boxShadow: "0 10px 0 rgba(0,0,0,0.35)",
             }}
           >
@@ -140,7 +138,7 @@ export const Facts: React.FC<{ ep: Episode }> = ({ ep }) => {
 
 /* ---------------- SIDE (진보 / 보수) ---------------- */
 const QCard: React.FC<{ q: Quote; color: string; at: number; idx: number }> = ({ q, color, at, idx }) => {
-  const k = usePop(at, 11);
+  const k = usePop(at, 200);
   return (
     <div
       style={{
@@ -148,8 +146,8 @@ const QCard: React.FC<{ q: Quote; color: string; at: number; idx: number }> = ({
         borderRadius: 30,
         padding: "18px 30px 20px",
         boxShadow: "0 10px 0 rgba(0,0,0,0.3)",
-        scale: k,
-        rotate: `${idx % 2 ? 1.5 : -1.5}deg`,
+        opacity: k,
+        translate: `0px ${(1 - k) * 40}px`,
         position: "relative",
       }}
     >
@@ -184,7 +182,7 @@ export const Side: React.FC<{ ep: Episode; left: boolean }> = ({ ep, left }) => 
           따옴표 안은 실제 발언
         </div>
       </AbsoluteFill>
-      <div style={{ position: "absolute", top: 1290, [left ? "left" : "right"]: 90, rotate: `${Math.sin(frame * 0.3) * 4}deg` } as React.CSSProperties}>
+      <div style={{ position: "absolute", top: 1290, [left ? "left" : "right"]: 90 } as React.CSSProperties}>
         <Buddy color={color} size={240} mood="angry" talking={talking} facing={left ? 1 : -1} seed={left ? 1 : 4} />
       </div>
       {/* shout lines */}
@@ -220,13 +218,13 @@ export const Clash: React.FC<{ ep: Episode }> = ({ ep }) => {
     <Base>
       <AbsoluteFill style={{ background: BLUE, clipPath: "polygon(0 0, 62% 0, 38% 100%, 0 100%)" }} />
       <AbsoluteFill style={{ background: RED, clipPath: "polygon(62% 0, 100% 0, 100% 100%, 38% 100%)" }} />
-      <AbsoluteFill style={{ translate: shake(frame, 10, 12, 30) }}>
+      <AbsoluteFill>
         <div style={{ position: "absolute", top: 190, width: "100%", textAlign: "center", fontFamily: SERIF, fontWeight: 900, fontSize: 74, color: "#fff", textShadow: outline(6) }}>{c.title}</div>
         <div style={{ position: "absolute", top: 400, left: 60, fontFamily: FONT, fontWeight: 900, fontSize: 96, color: "#fff", textShadow: outline(6) }}>{c.l}</div>
         <div style={{ position: "absolute", top: 400, right: 60, fontFamily: FONT, fontWeight: 900, fontSize: 96, color: "#fff", textShadow: outline(6) }}>{c.r}</div>
         <div style={{ position: "absolute", top: 560, left: 60, background: "#fff", color: BLUE, fontFamily: FONT, fontWeight: 900, fontSize: 46, padding: "10px 24px", borderRadius: 40 }}>{c.pl}</div>
         <div style={{ position: "absolute", top: 560, right: 60, background: "#fff", color: RED, fontFamily: FONT, fontWeight: 900, fontSize: 46, padding: "10px 24px", borderRadius: 40 }}>{c.pr}</div>
-        <div style={{ position: "absolute", top: 820, width: "100%", textAlign: "center", fontFamily: SERIF, fontWeight: 900, fontSize: 230, color: YEL, scale: vs, rotate: "-8deg", textShadow: outline(10) }}>VS</div>
+        <div style={{ position: "absolute", top: 820, width: "100%", textAlign: "center", fontFamily: SERIF, fontWeight: 900, fontSize: 230, color: YEL, scale: vs, textShadow: outline(10) }}>VS</div>
         <Emoji e="💥" size={150} style={{ position: "absolute", top: 1180, left: 465, scale: interpolate(frame, [10, 14, 30], [0, 1.3, 0.9], clamp), opacity: interpolate(frame, [10, 12], [0, 1], clamp) }} />
         <div style={{ position: "absolute", top: 1140, left: interpolate(charge, [0, 1], [40, 250]) }}>
           <Buddy color={BLUE} size={250} mood="angry" facing={1} />
@@ -252,8 +250,8 @@ export const Vote: React.FC<{ ep: Episode }> = ({ ep }) => {
     <Base>
       <div style={{ position: "absolute", top: 200, width: "100%", textAlign: "center", fontFamily: SERIF, fontWeight: 900, fontSize: 92, color: "#fff", scale: p }}>누구 말이 맞아?</div>
       <div style={{ position: "absolute", top: 380, width: "100%", display: "flex", justifyContent: "center", gap: 50 }}>
-        <div style={{ background: BLUE, color: "#fff", fontFamily: FONT, fontWeight: 900, fontSize: 64, padding: "18px 44px", borderRadius: 60, scale: usePop(6, 7), rotate: `${Math.sin(frame * 0.3) * 4}deg` }}>1 파랑</div>
-        <div style={{ background: RED, color: "#fff", fontFamily: FONT, fontWeight: 900, fontSize: 64, padding: "18px 44px", borderRadius: 60, scale: usePop(10, 7), rotate: `${-Math.sin(frame * 0.3) * 4}deg` }}>2 빨강</div>
+        <div style={{ background: BLUE, color: "#fff", fontFamily: FONT, fontWeight: 900, fontSize: 64, padding: "18px 44px", borderRadius: 60, scale: usePop(6, 7) }}>1 파랑</div>
+        <div style={{ background: RED, color: "#fff", fontFamily: FONT, fontWeight: 900, fontSize: 64, padding: "18px 44px", borderRadius: 60, scale: usePop(10, 7) }}>2 빨강</div>
       </div>
       <div style={{ position: "absolute", top: 600, width: "100%", textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 56, color: YEL, textShadow: outline(5), scale: usePop(12, 9) }}>
         {ep.cta}
