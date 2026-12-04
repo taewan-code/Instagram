@@ -27,7 +27,7 @@ export type Episode = {
 };
 
 export const ep19: Episode = {
-  cast: [{ name: "이재명", role: "대통령", side: "blue" }, { name: "이기인", role: "개혁신당", side: "red" }],
+  cast: [{ name: "이재명", role: "대통령", side: "blue" }, { name: "이기인", role: "개혁신당 비대위원장", side: "red" }],
   label: "좌우통역 #19",
   asof: "2026.12.04 기준",
   handle: "@leftright.translator · 이기인 vs 이 대통령",
@@ -35,14 +35,14 @@ export const ep19: Episode = {
   photoCredit: "사진: 국회의사당 · frakorea · CC BY 2.0",
   hook: {
     emoji: "🍚",
-    line1: "이기인, 단식 중 대통령에게",
+    line1: "단식 나흘째 악수하며",
     line2: "“탄핵 반대해 주십시오”",
     stamp: "“이런 데서 그런 얘기 하는 거 아니야”",
-    sub: "↑ 이재명 대통령의 답 · 개혁신당 전언 · 12/3",
+    sub: "12/3 국민주권의 날 기념식 · 개혁신당 전언",
     qBlue: "예의 없다?",
     qRed: "간절한 호소?",
   },
-  factsTitle: "12/3 국민주권의 날 기념식에서 생긴 일",
+  factsTitle: "무슨 일이었냐면",
   facts: [
     { emoji: "🍚", small: "개혁신당 이기인 비대위원장", big: "조희대 탄핵 반대 단식 · 오늘 5일째" },
     { emoji: "🤝", small: "12/3 기념식에서 대통령과 악수하며", big: "“대법원장 탄핵에 반대해 주십시오”", color: "#FFD23F" },
@@ -79,7 +79,7 @@ export const ep19: Episode = {
 };
 
 export const ep09: Episode = {
-  cast: [{ name: "이임성", role: "특검", side: "blue" }, { name: "강백신", role: "검사", side: "red" }],
+  cast: [{ name: "민주당·이임성", role: "특검", side: "blue" }, { name: "국민의힘·강백신", role: "검사", side: "red" }],
   label: "좌우통역 #9",
   asof: "2026.12.04 기준",
   handle: "@leftright.translator · 조작기소 특검",
@@ -87,14 +87,14 @@ export const ep09: Episode = {
   photoCredit: "사진: 서초동 대법원 · Seoul Institute · CC BY 4.0",
   hook: {
     emoji: "🔍",
-    line1: "대통령 사건도 다시 보는 특검",
+    line1: "조작기소 특검 출범",
     line2: "309명·200일·12개 사건",
     stamp: "“합법을 가장한 국가폭력”",
-    sub: "↑ 수사 대상 강백신 검사 · 12/3",
+    sub: "수사 대상 강백신 검사 · 12/3",
     qBlue: "진상규명?",
     qRed: "셀프 특검?",
   },
-  factsTitle: "윤석열 정부 검찰 ‘조작 수사’ 의혹 특검",
+  factsTitle: "지금 어디까지 왔냐면",
   facts: [
     { emoji: "🧑‍⚖️", small: "11/30 대통령이 민주당 추천 인사 임명", big: "이임성 특검 · 최장 200일" },
     { emoji: "🗂️", small: "수사 대상 12개 사건 중", big: "6개가 이 대통령 관련 사건", color: "#FFD23F" },
@@ -131,7 +131,7 @@ export const ep09: Episode = {
 };
 
 export const ep14: Episode = {
-  cast: [{ name: "진성준", role: "민주당", side: "blue" }, { name: "임종득", role: "국민의힘", side: "red" }],
+  cast: [{ name: "진성준", role: "민주당 국방위원장", side: "blue" }, { name: "임종득", role: "국민의힘 국방위 간사", side: "red" }],
   label: "좌우통역 #14",
   asof: "2026.12.04 기준",
   handle: "@leftright.translator · 육·해·공사 통합",
@@ -142,11 +142,11 @@ export const ep14: Episode = {
     line1: "육사·해사·공사가 하나로?",
     line2: "2029년 ‘국군사관학교’",
     stamp: "‘졸속통합 결사반대’",
-    sub: "↑ 국민의힘 국방위원·총동창회 회견 · 11/16",
+    sub: "국민의힘 국방위원·총동창회 회견 · 11/16",
     qBlue: "미래 합동군?",
     qRed: "졸속 통합?",
   },
-  factsTitle: "국군사관학교 설치법, 무엇이 바뀌나",
+  factsTitle: "무엇이 바뀌냐면",
   facts: [
     { emoji: "📜", small: "11/20 진성준 국방위원장 법안 발의", big: "2028년 시행 · 2029학년 첫 입학" },
     { emoji: "🏫", small: "대전 자운대에 통합 본교", big: "1·4학년 함께, 2·3학년 군별", color: "#FFD23F" },
@@ -183,7 +183,7 @@ export const ep14: Episode = {
 };
 
 export const ep20: Episode = {
-  cast: [{ name: "민주당·진보당", role: "", side: "blue" }, { name: "김건희·윤석열", role: "", side: "red" }],
+  cast: [{ name: "민주당·진보당", role: "", side: "blue" }, { name: "김건희·윤석열", role: "측", side: "red" }],
   label: "좌우통역 #20",
   asof: "2026.12.04 기준",
   handle: "@leftright.translator · 김건희 9년 · 옥중 기도문",
@@ -192,13 +192,13 @@ export const ep20: Episode = {
   hook: {
     emoji: "⚖️",
     line1: "김건희 합계 징역 9년 확정",
-    line2: "같은 날 윤석열 부부 옥중 기도문",
+    line2: "같은 날, 부부의 옥중 기도문",
     stamp: "“주님을 대적하는 이론과 세력들”",
-    sub: "↑ 윤석열 옥중 기도문 · 12/3",
+    sub: "윤석열 옥중 기도문 · 12/3",
     qBlue: "반성 없다?",
     qRed: "억울하다?",
   },
-  factsTitle: "대법원, 김건희 ‘매관매직’ 상고 기각",
+  factsTitle: "무슨 일이었냐면",
   facts: [
     { emoji: "🏛️", small: "12/3 대법원, '매관매직' 상고 기각", big: "징역 5년 확정" },
     { emoji: "➕", small: "앞서 확정된 징역 4년 (도이치·통일교)", big: "합치면 징역 9년", color: "#FFD23F" },
@@ -228,7 +228,7 @@ export const ep20: Episode = {
 };
 
 export const ep21: Episode = {
-  cast: [{ name: "민주당", role: "", side: "blue" }, { name: "장동혁 vs 한동훈", role: "", side: "red" }],
+  cast: [{ name: "민주당", role: "", side: "blue" }, { name: "장동혁", role: "국민의힘 대표", side: "red" }],
   label: "좌우통역 #21",
   asof: "2026.12.04 기준",
   handle: "@leftright.translator · 계엄 2년, 사과 vs 진짜 내란",
@@ -236,14 +236,14 @@ export const ep21: Episode = {
   photoCredit: "사진: 국회의사당 · frakorea · CC BY 2.0",
   hook: {
     emoji: "⏳",
-    line1: "계엄 2년, 장동혁 vs 한동훈",
-    line2: "국민의힘은 사과했나?",
+    line1: "계엄 2년, 국민의힘은",
+    line2: "사과했나?",
     stamp: "“진짜 내란을 벌이고 있는 자는 누구인가”",
-    sub: "↑ 장동혁 국민의힘 대표 · 12/3",
+    sub: "장동혁 국민의힘 대표 · 12/3",
     qBlue: "사과부터?",
     qRed: "진짜 내란?",
   },
-  factsTitle: "12월 3일, 국민의힘 안에서 갈린 하루",
+  factsTitle: "12월 3일 하루 동안",
   facts: [
     { emoji: "🏛️", small: "첫 '국민주권의 날' 국회 기념식", big: "국민의힘 지도부 불참" },
     { emoji: "🚫", small: "장동혁 대표 (충남 천안 현장 최고위)", big: "별도 계엄 사과 없음", color: "#F06E73" },
@@ -280,14 +280,14 @@ export const ep22: Episode = {
   photoCredit: "사진: 국회의사당 · frakorea · CC BY 2.0",
   hook: {
     emoji: "💸",
-    line1: "김민석 민주당 대표 ‘K-보너스’",
-    line2: "반도체 초과세수 나눠 준다?",
+    line1: "반도체로 더 걷힌 세금,",
+    line2: "국민에게 나눠 준다?",
     stamp: "“돈이라도 뿌리고 싶은 모양”",
-    sub: "↑ 장동혁 국민의힘 대표 · 페이스북",
+    sub: "장동혁 국민의힘 대표 · 페이스북",
     qBlue: "국민배당?",
     qRed: "현금 살포?",
   },
-  factsTitle: "💰 김민석의 ‘국민배당’ 제안, 얼마?",
+  factsTitle: "💰 그래서 얼마?",
   facts: [
     { emoji: "🏭", small: "한은 추산 반도체 초과 부가가치 576조 중", big: "정부 몫 177조 · 가계 41조" },
     { emoji: "🧾", small: "1인당 얼마? 누구에게?", big: "아직 정해진 것 없음 (‘아이디어 차원’)", color: "#FFD23F" },
