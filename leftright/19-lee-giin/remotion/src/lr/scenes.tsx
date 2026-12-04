@@ -37,7 +37,7 @@ export const Hook: React.FC<{ ep: Episode }> = ({ ep }) => {
       ) : null}
       <AbsoluteFill style={{ background: `rgba(190,15,25,${flash})` }} />
       <AbsoluteFill style={{ alignItems: "center" }}>
-        <Emoji e={h.emoji} size={150} style={{ position: "absolute", top: 190, scale: p1, rotate: `${Math.sin(frame * 0.25) * 8}deg` }} />
+        <Emoji e={h.emoji} size={150} style={{ position: "absolute", top: 190, scale: p1 }} />
         <div style={{ position: "absolute", top: 380, width: "100%", textAlign: "center", fontFamily: SERIF, fontWeight: 900, fontSize: 104, color: "#fff", scale: p1, textShadow: outline(7) }}>
           {h.line1}
         </div>
@@ -118,7 +118,7 @@ export const Facts: React.FC<{ ep: Episode }> = ({ ep }) => {
               boxShadow: "0 10px 0 rgba(0,0,0,0.35)",
             }}
           >
-            <Emoji e={f.emoji} size={100} style={{ rotate: `${Math.sin((frame + i * 9) * 0.2) * 10}deg` }} />
+            <Emoji e={f.emoji} size={100} />
             <div style={{ display: "flex", flexDirection: "column", gap: 8, minWidth: 0 }}>
               <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 38, color: LIGHT }}>{f.small}</div>
               <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: f.big.length > 18 ? 44 : 52, color: f.color ?? "#fff", lineHeight: 1.15 }}>{f.big}</div>
