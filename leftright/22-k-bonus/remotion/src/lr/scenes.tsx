@@ -13,22 +13,15 @@ const Base: React.FC<{ children: React.ReactNode; bg?: string }> = ({ children, 
 );
 
 
-/* 인물 소개 (이름 · 직함) */
-export const CastRow: React.FC<{ ep: Episode; at: number; top: number }> = ({ ep, at, top }) => {
-  const frame = useCurrentFrame();
-  if (!ep.cast || ep.cast.length === 0) return null;
+/* 캐릭터 밑 작은 이름표: 짧으면 "이름 · 직함", 길면 이름만 */
+export const NameTag: React.FC<{ ep: Episode; side: "blue" | "red" }> = ({ ep, side }) => {
+  const c = ep.cast?.find((x) => x.side === side);
+  if (!c) return null;
+  const full = c.role ? `${c.name} · ${c.role}` : c.name;
+  const txt = full.length <= 12 ? full : c.name;
   return (
-    <div style={{ position: "absolute", top, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
-      {ep.cast.map((c, i) => {
-        const k = interpolate(frame, [at + i * 4, at + i * 4 + 8], [0, 1], clamp);
-        const txt = c.name.length + c.role.length;
-        return (
-          <div key={i} style={{ opacity: k, translate: `0px ${(1 - k) * 24}px`, display: "flex", alignItems: "center", gap: 14, background: c.side === "blue" ? BLUE : RED, borderRadius: 40, padding: "8px 26px", boxShadow: "0 6px 0 rgba(0,0,0,0.35)" }}>
-            <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 44, color: "#fff" }}>{c.name}</span>
-            <span style={{ fontFamily: FONT, fontWeight: 700, fontSize: Math.min(34, Math.floor(820 / Math.max(txt, 1))), color: "#fff", opacity: 0.92 }}>{c.role}</span>
-          </div>
-        );
-      })}
+    <div style={{ position: "absolute", top: "100%", left: "50%", translate: "-50% 6px", whiteSpace: "nowrap", fontFamily: FONT, fontWeight: 900, fontSize: 30, color: "#fff", textShadow: outline(4) }}>
+      {txt}
     </div>
   );
 };
@@ -96,15 +89,16 @@ export const Hook: React.FC<{ ep: Episode }> = ({ ep }) => {
         </div>
       </AbsoluteFill>
       {/* signature icon → splits into buddies */}
-      <CastRow ep={ep} at={30} top={1088} />
-      <div style={{ position: "absolute", top: 1300, left: "50%", translate: "-50% 0", opacity: 1 - buddyIn }}>
+            <div style={{ position: "absolute", top: 1240, left: "50%", translate: "-50% 0", opacity: 1 - buddyIn }}>
         <Icon size={220} tilt={10 * Math.sin(frame * 0.2)} split={split} />
       </div>
-      <div style={{ position: "absolute", top: 1300, left: 120, opacity: buddyIn, scale: buddyIn }}>
+      <div style={{ position: "absolute", top: 1230, left: 120, opacity: buddyIn, scale: buddyIn }}>
         <Buddy color={BLUE} size={250} mood="angry" facing={1} />
+        <NameTag ep={ep} side="blue" />
       </div>
-      <div style={{ position: "absolute", top: 1300, right: 120, opacity: buddyIn, scale: buddyIn }}>
+      <div style={{ position: "absolute", top: 1230, right: 120, opacity: buddyIn, scale: buddyIn }}>
         <Buddy color={RED} size={250} mood="angry" facing={-1} seed={3} />
+        <NameTag ep={ep} side="red" />
       </div>
     </Base>
   );
@@ -150,9 +144,11 @@ export const Facts: React.FC<{ ep: Episode }> = ({ ep }) => {
       })}
       <div style={{ position: "absolute", top: 1250, left: 150 }}>
         <Buddy color={BLUE} size={210} mood={frame > 40 ? "shock" : "happy"} facing={1} />
+        <NameTag ep={ep} side="blue" />
       </div>
       <div style={{ position: "absolute", top: 1250, right: 150 }}>
         <Buddy color={RED} size={210} mood={frame > 56 ? "smug" : "happy"} facing={-1} seed={2} />
+        <NameTag ep={ep} side="red" />
       </div>
     </Base>
   );
@@ -211,6 +207,7 @@ export const Side: React.FC<{ ep: Episode; left: boolean }> = ({ ep, left }) => 
       </AbsoluteFill>
       <div style={{ position: "absolute", top: 1290, [left ? "left" : "right"]: 90 } as React.CSSProperties}>
         <Buddy color={color} size={240} mood="angry" talking={talking} facing={left ? 1 : -1} seed={left ? 1 : 4} />
+        <NameTag ep={ep} side={left ? "blue" : "red"} />
       </div>
       {/* shout lines */}
       {talking

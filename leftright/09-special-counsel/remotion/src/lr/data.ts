@@ -27,7 +27,7 @@ export type Episode = {
 };
 
 export const ep19: Episode = {
-  cast: [{ name: "이재명", role: "대통령", side: "blue" }, { name: "이기인", role: "개혁신당 비상대책위원장 · 단식 중", side: "red" }],
+  cast: [{ name: "이재명", role: "대통령", side: "blue" }, { name: "이기인", role: "개혁신당", side: "red" }],
   label: "좌우통역 #19",
   asof: "2026.12.04 기준",
   handle: "@leftright.translator · 이기인 vs 이 대통령",
@@ -79,7 +79,7 @@ export const ep19: Episode = {
 };
 
 export const ep09: Episode = {
-  cast: [{ name: "이임성", role: "조작기소 특별검사 (민주당 추천)", side: "blue" }, { name: "강백신", role: "대장동 수사 검사 · 특검 수사 대상", side: "red" }],
+  cast: [{ name: "이임성", role: "특검", side: "blue" }, { name: "강백신", role: "검사", side: "red" }],
   label: "좌우통역 #9",
   asof: "2026.12.04 기준",
   handle: "@leftright.translator · 조작기소 특검",
@@ -131,7 +131,7 @@ export const ep09: Episode = {
 };
 
 export const ep14: Episode = {
-  cast: [{ name: "진성준", role: "민주당 · 국회 국방위원장 (법안 발의)", side: "blue" }, { name: "임종득", role: "국민의힘 · 국방위 간사", side: "red" }],
+  cast: [{ name: "진성준", role: "민주당", side: "blue" }, { name: "임종득", role: "국민의힘", side: "red" }],
   label: "좌우통역 #14",
   asof: "2026.12.04 기준",
   handle: "@leftright.translator · 육·해·공사 통합",
@@ -183,7 +183,7 @@ export const ep14: Episode = {
 };
 
 export const ep20: Episode = {
-  cast: [{ name: "김건희", role: "윤석열 전 대통령 부인 · 합계 징역 9년", side: "red" }, { name: "윤석열", role: "전 대통령 · 수감 중", side: "red" }],
+  cast: [{ name: "민주당·진보당", role: "", side: "blue" }, { name: "김건희·윤석열", role: "", side: "red" }],
   label: "좌우통역 #20",
   asof: "2026.12.04 기준",
   handle: "@leftright.translator · 김건희 9년 · 옥중 기도문",
@@ -228,7 +228,7 @@ export const ep20: Episode = {
 };
 
 export const ep21: Episode = {
-  cast: [{ name: "장동혁", role: "국민의힘 대표", side: "red" }, { name: "한동훈", role: "계엄 당시 국민의힘 대표 · 지금 무소속", side: "red" }],
+  cast: [{ name: "민주당", role: "", side: "blue" }, { name: "장동혁 vs 한동훈", role: "", side: "red" }],
   label: "좌우통역 #21",
   asof: "2026.12.04 기준",
   handle: "@leftright.translator · 계엄 2년, 사과 vs 진짜 내란",
@@ -272,7 +272,7 @@ export const ep21: Episode = {
 };
 
 export const ep22: Episode = {
-  cast: [{ name: "김민석", role: "더불어민주당 대표", side: "blue" }, { name: "장동혁", role: "국민의힘 대표", side: "red" }],
+  cast: [{ name: "김민석", role: "민주당 대표", side: "blue" }, { name: "장동혁", role: "국민의힘 대표", side: "red" }],
   label: "좌우통역 #22",
   asof: "2026.12.04 기준",
   handle: "@leftright.translator · 초과세수 K-보너스",
