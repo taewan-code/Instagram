@@ -594,8 +594,8 @@ export const ep28: Episode = {
   factsTitle: "주택공급 3법, 뭐가 갈리냐면",
   facts: [
     { emoji: "🏗️", small: "도시정비법 · 공공 재개발", big: "용적률 법적 상한의 1.3배" },
-    { emoji: "🏘️", small: "민간 재개발·재건축", big: "민주 1.2배 vs 국힘 1.3배", color: "#FFD23F" },
-    { emoji: "📐", small: "늘어난 물량은", big: "민주 60㎡ 이하 vs 국힘 절반은 84㎡" },
+    { emoji: "🏘️", small: "민간 재개발·재건축", big: "진보 1.2배 vs 보수 1.3배", color: "#FFD23F" },
+    { emoji: "📐", small: "늘어난 물량은", big: "진보 60㎡ 이하 vs 보수 절반은 84㎡" },
     { emoji: "⏱️", small: "11/19 본회의에서 빠짐", big: "12월 임시국회서 다시 추진", color: "#F06E73" },
   ],
   left: {
