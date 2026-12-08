@@ -1,0 +1,30 @@
+C = "/home/claude/toon/ep6/anim/clips"
+EP = {
+    "work": "/home/claude/toon/ep6/anim",
+    "cover": "/home/claude/toon/ep6/00.png",
+    "cover_dur": 1.5,
+    "mood": "night",
+    "bgm_vol": 0.035,
+    "segs": [
+        {"clip": f"{C}/p1_veo_v1.mp4", "start": 0.5, "dur": 3.0, "narr": "밤 9시 20분.",
+         "els": [{"kind": "bubble", "t": 0.5, "pos": (640, 640), "text": "(자라… 제발…\n제발 자라…)", "size": 50, "dashed": True}]},
+        {"clip": f"{C}/p2_veo_v1.mp4", "start": 1.0, "dur": 3.2, "narr": "40분 뒤.",
+         "els": [{"kind": "bubble", "t": 0.4, "pos": (640, 620), "text": "(됐다…\n손만 떼면 된다…)", "size": 50, "dashed": True},
+                 {"kind": "sfx", "t": 1.5, "pos": (70, 1040), "text": "살금…", "size": 66}]},
+        {"clip": f"{C}/p3_veo_v1.mp4", "start": 0.0, "dur": 1.9, "narr": "바로 그때.",
+         "sounds": [(0.05, "bang")],
+         "els": [{"kind": "bubble", "t": 0.1, "pos": (600, 420), "text": "아빠 왔다~!!", "tail": (870, 520), "size": 64, "shout": True},
+                 {"kind": "bubble", "t": 0.9, "pos": (250, 690), "text": "(안 돼…!!)", "size": 46, "dashed": True}]},
+        {"clip": f"{C}/p4_veo_v1.mp4", "start": 0.0, "dur": 3.8, "narr": "결과.",
+         "els": [{"kind": "sfx", "t": 0.3, "pos": (60, 1020), "text": "꺄르르!!", "size": 70},
+                 {"kind": "bubble", "t": 1.0, "pos": (620, 430), "text": "아… 깼네?\n하하…", "tail": (880, 520), "size": 52},
+                 {"kind": "punch", "t": 2.2, "text": "40분 공든 탑, 3초 만에 붕괴.", "y": 1440}]},
+        {"clip": f"{C}/p5_veo_v1.mp4", "start": 0.0, "dur": 3.8, "narr": "엄마의 결단.",
+         "els": [{"kind": "bubble", "t": 0.4, "pos": (330, 470), "text": "오늘 재우기 담당은\n당신이야~♡", "tail": (320, 640), "size": 48},
+                 {"kind": "bubble", "t": 1.8, "pos": (840, 500), "text": "…나 혼자?", "tail": (830, 640), "size": 48}]},
+        {"clip": f"{C}/p6_veo_v1.mp4", "start": 0.0, "dur": 4.3, "narr": "다시 40분 뒤.",
+         "els": [{"kind": "bubble", "t": 0.6, "pos": (500, 560), "text": "(역시 아빠가 재우니까\n셋 다 잘 자네~♡)", "size": 46, "dashed": True},
+                 {"kind": "punch", "t": 2.2, "text": "엄마, 오늘 육퇴 성공.", "y": 1440}]},
+    ],
+}
+OUT = "/home/claude/toon/ep6/anim/oneulmom_06_anim.mp4"
